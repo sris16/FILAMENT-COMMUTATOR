@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FILAMENT COMMUTATOR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <div>
+                <h1>FILAMENT COMMUTATOR</h1>
+                <p>VACUUM TUBE LABORATORY SYSTEM</p>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="menu-screen">
+            <div class="menu-content">
+                <p class="menu-label">CLASSIFIED LABORATORY MISSION</p>
+                <h2>RESTORE THE<br><span>POWER SYSTEM</span></h2>
+                <p class="menu-description">
+                    Control the tungsten-glow commutator, maintain
+                    electrical current and restore the laboratory.
+                </p>
+
+                <button id="startButton">START MISSION</button>
+                <button id="instructionsButton" class="secondary-button">
+                    HOW TO PLAY
+                </button>
+
+                <div id="instructionsPanel" class="instructions-panel">
+                    <h3>MISSION CONTROLS</h3>
+                    <p><b>WASD / Arrow Keys:</b> Move the robot</p>
+                    <p><b>E / SPACE:</b> Activate the commutator nearby</p>
+                    <p><b>Mouse Click:</b> Toggle the commutator</p>
+                    <p><b>R:</b> Restart after the mission ends</p>
+                    <p>Maintain current, complete the output targets and
+                       avoid overheating the anodes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="game-screen">
+            <div class="game-toolbar">
+                <span>MISSION CONTROL</span>
+                <span id="levelLabel">LEVEL 1</span>
+                <span id="gameStatus">SYSTEM READY</span>
+            </div>
+
+            <canvas id="gameCanvas" width="900" height="550"></canvas>
+
+            <div class="control-hint">
+                MOVE: WASD / ARROWS
+                <span>ACTIVATE: E / SPACE / CLICK</span>
+                <span>RESTART: R</span>
+            </div>
+        </section>
+
+        <footer class="game-footer">
+            <span>FILAMENT COMMUTATOR PROJECT</span>
+            <span>2D HTML5 CANVAS GAME</span>
+        </footer>
+
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
