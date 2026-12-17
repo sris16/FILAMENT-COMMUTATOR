@@ -1,14 +1,39 @@
 
+/* =========================================
+   FILAMENT COMMUTATOR
+   Enhanced Interface Styling
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --bg-main: #070d16;
+    --bg-panel: #101b2b;
+    --bg-dark: #0b1421;
+    --bg-light: #14263a;
+    --border-color: #29445c;
+    --orange: #f5a623;
+    --orange-light: #ffd071;
+    --blue: #62c8ff;
+    --green: #62e6a5;
+    --text-main: #eaf5ff;
+    --text-muted: #8ca9bf;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
-    background: #070d16;
-    color: #eaf5ff;
+    background:
+        radial-gradient(circle at 50% 10%, #12283b 0%, transparent 45%),
+        var(--bg-main);
+    color: var(--text-main);
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
     justify-content: center;
@@ -16,15 +41,34 @@ body {
     padding: 20px;
 }
 
+/* MAIN GAME CONTAINER */
+
 .game-container {
     width: 100%;
     max-width: 1050px;
-    background: #101b2b;
-    border: 1px solid #29445c;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 0 35px rgba(0, 174, 255, 0.12);
+    box-shadow:
+        0 0 35px rgba(0, 174, 255, 0.12),
+        0 15px 45px rgba(0, 0, 0, 0.35);
+    animation: containerAppear 0.7s ease;
 }
+
+@keyframes containerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
 
 .game-header {
     min-height: 90px;
@@ -33,14 +77,15 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    background: #0b1421;
-    border-bottom: 1px solid #29445c;
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .game-header h1 {
-    color: #f5a623;
+    color: var(--orange);
     font-size: 25px;
     letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(245, 166, 35, 0.25);
 }
 
 .game-header p {
@@ -51,7 +96,7 @@ body {
 }
 
 .status-indicator {
-    color: #62e6a5;
+    color: var(--green);
     font-size: 11px;
     letter-spacing: 1px;
     white-space: nowrap;
@@ -62,10 +107,25 @@ body {
     width: 8px;
     height: 8px;
     margin-right: 7px;
-    background: #62e6a5;
+    background: var(--green);
     border-radius: 50%;
-    box-shadow: 0 0 10px #62e6a5;
+    box-shadow: 0 0 10px var(--green);
+    animation: statusPulse 1.8s infinite;
 }
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px var(--green);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px var(--green);
+    }
+}
+
+/* MAIN MENU */
 
 .menu-screen {
     min-height: 570px;
@@ -75,17 +135,34 @@ body {
     padding: 35px 20px;
     text-align: center;
     background:
-        radial-gradient(ellipse at center, rgba(18, 72, 105, 0.28), transparent 65%),
-        #0b1421;
+        radial-gradient(
+            ellipse at center,
+            rgba(18, 72, 105, 0.32),
+            transparent 65%
+        ),
+        var(--bg-dark);
 }
 
 .menu-content {
     max-width: 570px;
     width: 100%;
+    animation: menuAppear 0.8s ease;
+}
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .menu-label {
-    color: #62c8ff;
+    color: var(--blue);
     font-size: 11px;
     letter-spacing: 4px;
     margin-bottom: 20px;
@@ -99,7 +176,8 @@ body {
 }
 
 .menu-content h2 span {
-    color: #f5a623;
+    color: var(--orange);
+    text-shadow: 0 0 18px rgba(245, 166, 35, 0.2);
 }
 
 .menu-description {
@@ -110,38 +188,56 @@ body {
     font-size: 14px;
 }
 
+/* BUTTONS */
+
 button {
     display: block;
     width: 240px;
     max-width: 100%;
     margin: 12px auto;
     padding: 15px 20px;
-    border: 1px solid #f5a623;
+    border: 1px solid var(--orange);
     border-radius: 5px;
-    background: #f5a623;
+    background: var(--orange);
     color: #111923;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 2px;
     cursor: pointer;
-    transition: 0.2s;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 button:hover {
-    background: #ffd071;
-    transform: translateY(-2px);
+    background: var(--orange-light);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(245, 166, 35, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
 }
 
 .secondary-button {
     background: transparent;
-    color: #eaf5ff;
+    color: var(--text-main);
     border-color: #45647d;
 }
 
 .secondary-button:hover {
     background: #1a3045;
     color: white;
+    box-shadow: 0 5px 18px rgba(98, 200, 255, 0.12);
 }
+
+/* INSTRUCTIONS PANEL */
 
 .instructions-panel {
     display: none;
@@ -149,7 +245,7 @@ button:hover {
     padding: 20px;
     max-width: 440px;
     text-align: left;
-    background: #14263a;
+    background: var(--bg-light);
     border: 1px solid #31536c;
     border-radius: 7px;
     color: #b9cddd;
@@ -159,10 +255,23 @@ button:hover {
 
 .instructions-panel.show {
     display: block;
+    animation: panelAppear 0.3s ease;
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .instructions-panel h3 {
-    color: #f5a623;
+    color: var(--orange);
     margin-bottom: 10px;
     letter-spacing: 2px;
 }
@@ -170,6 +279,8 @@ button:hover {
 .instructions-panel b {
     color: #69cfff;
 }
+
+/* GAME SCREEN */
 
 .game-screen {
     display: none;
@@ -179,7 +290,20 @@ button:hover {
 
 .game-screen.active {
     display: block;
+    animation: gameAppear 0.4s ease;
 }
+
+@keyframes gameAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* GAME TOOLBAR */
 
 .game-toolbar {
     display: flex;
@@ -188,8 +312,9 @@ button:hover {
     gap: 10px;
     padding: 12px 10px;
     margin-bottom: 12px;
-    background: #14263a;
-    border: 1px solid #29445c;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
     color: #77cfff;
     font-size: 11px;
     font-weight: bold;
@@ -197,8 +322,10 @@ button:hover {
 }
 
 #gameStatus {
-    color: #62e6a5;
+    color: var(--green);
 }
+
+/* GAME CANVAS */
 
 canvas {
     display: block;
@@ -207,7 +334,12 @@ canvas {
     background: #101c29;
     border: 1px solid #36536b;
     border-radius: 4px;
+    box-shadow:
+        0 0 18px rgba(0, 174, 255, 0.08),
+        inset 0 0 20px rgba(0, 0, 0, 0.2);
 }
+
+/* CONTROL HINTS */
 
 .control-hint {
     display: flex;
@@ -215,47 +347,97 @@ canvas {
     flex-wrap: wrap;
     gap: 10px;
     padding: 13px 5px 2px;
-    color: #8ca9bf;
+    color: var(--text-muted);
     font-size: 10px;
     letter-spacing: 1px;
 }
+
+/* FOOTER */
 
 .game-footer {
     display: flex;
     justify-content: space-between;
     gap: 10px;
     padding: 17px 25px;
-    background: #0b1421;
-    border-top: 1px solid #29445c;
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
     color: #607d94;
     font-size: 10px;
     letter-spacing: 1px;
 }
 
+/* SELECTION */
+
+::selection {
+    background: rgba(245, 166, 35, 0.3);
+    color: white;
+}
+
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 650px) {
+
     body {
         padding: 8px;
+    }
+
+    .game-container {
+        border-radius: 8px;
     }
 
     .game-header {
         align-items: flex-start;
         flex-direction: column;
+        padding: 18px;
     }
 
     .game-header h1 {
         font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .game-header p {
+        font-size: 9px;
     }
 
     .game-toolbar {
         flex-wrap: wrap;
+        font-size: 10px;
     }
 
     .control-hint,
     .game-footer {
         flex-direction: column;
+        line-height: 1.6;
     }
 
     .menu-screen {
         min-height: 500px;
+        padding: 25px 15px;
+    }
+
+    .menu-label {
+        letter-spacing: 2px;
+    }
+
+    .menu-description {
+        font-size: 13px;
+    }
+
+    .game-screen {
+        padding: 8px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
