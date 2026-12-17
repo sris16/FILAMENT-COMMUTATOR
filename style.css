@@ -441,3 +441,41 @@ canvas {
         transition-duration: 0.01ms !important;
     }
 }
+/* =====================================
+   COMMIT 5 - MAIN MENU DESIGN
+===================================== */
+
+.menu-screen {
+    backdrop-filter: blur(5px);
+}
+
+.menu-screen h1 {
+    color: #45dfff;
+    text-shadow:
+        0 0 8px rgba(69, 223, 255, 0.8),
+        0 0 20px rgba(69, 223, 255, 0.5);
+    letter-spacing: 3px;
+    animation: titleGlow 2s infinite alternate;
+}
+
+.menu-screen button {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.menu-screen button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 18px rgba(69, 223, 255, 0.65);
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 8px rgba(69, 223, 255, 0.5);
+    }
+    to {
+        text-shadow:
+            0 0 15px rgba(69, 223, 255, 1),
+            0 0 28px rgba(69, 223, 255, 0.7);
+    }
+}
