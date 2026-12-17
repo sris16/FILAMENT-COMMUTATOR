@@ -1,8 +1,7 @@
-
 /* =========================================
    FILAMENT COMMUTATOR
    Complete 2D Game Engine
-   Updated Version
+   Updated Version - Commit 4
 ========================================= */
 
 const canvas = document.getElementById("gameCanvas");
@@ -72,8 +71,7 @@ let targets = [];
 let particles = [];
 
 /* =========================================
-   SOUND EFFECTS - GENERATED WITH JAVASCRIPT
-   No external audio files are required.
+   SOUND EFFECTS
 ========================================= */
 
 let audioContext = null;
@@ -131,6 +129,7 @@ function playCommutatorSound(isActive) {
 
 function playTargetCompleteSound(targetIndex) {
     const baseFrequency = targetIndex === 0 ? 660 : 790;
+
     playTone(baseFrequency, 0.16, "sine", 0.045, baseFrequency * 1.35);
     playTone(baseFrequency * 1.5, 0.22, "triangle", 0.035, baseFrequency * 1.8);
 }
@@ -289,7 +288,6 @@ window.addEventListener("keyup", (event) => {
 ========================================= */
 
 canvas.addEventListener("click", (event) => {
-
     const rect = canvas.getBoundingClientRect();
 
     const scaleX = canvas.width / rect.width;
@@ -298,9 +296,7 @@ canvas.addEventListener("click", (event) => {
     const mouseX = (event.clientX - rect.left) * scaleX;
     const mouseY = (event.clientY - rect.top) * scaleY;
 
-    // Clickable restart button
     if (gameEnded) {
-
         if (
             mouseX >= 340 &&
             mouseX <= 560 &&
@@ -330,15 +326,14 @@ canvas.addEventListener("click", (event) => {
 ========================================= */
 
 function toggleCommutator() {
-
     const distance = Math.hypot(
         player.x + player.width / 2 - commutator.x,
         player.y + player.height / 2 - commutator.y
     );
 
     if (distance <= 115) {
-
         commutatorActive = !commutatorActive;
+
         initializeAudio();
         playCommutatorSound(commutatorActive);
 
@@ -353,7 +348,6 @@ function toggleCommutator() {
             : "POWER DISCONNECTED";
 
     } else {
-
         message = "MOVE CLOSER TO COMMUTATOR";
         messageTimer = 1.5;
     }
@@ -364,7 +358,6 @@ function toggleCommutator() {
 ========================================= */
 
 function movePlayer(deltaTime) {
-
     let dx = 0;
     let dy = 0;
 
@@ -376,7 +369,6 @@ function movePlayer(deltaTime) {
     const moving = dx !== 0 || dy !== 0;
 
     if (moving) {
-
         const length = Math.hypot(dx, dy);
 
         dx /= length;
@@ -404,7 +396,6 @@ function movePlayer(deltaTime) {
 ========================================= */
 
 function updateGame(deltaTime) {
-
     if (!gameRunning || gameEnded) return;
 
     movePlayer(deltaTime);
@@ -415,12 +406,10 @@ function updateGame(deltaTime) {
     timeLeft -= deltaTime;
 
     if (commutatorActive) {
-
         currentFlow += 25 * deltaTime;
         anodeTemperature += 8 * deltaTime;
 
     } else {
-
         currentFlow -= 18 * deltaTime;
         anodeTemperature -= 17 * deltaTime;
         anodeTemperature -= 5 * deltaTime;
@@ -442,9 +431,7 @@ function updateGame(deltaTime) {
 
     // Independent output progress
     if (commutatorActive && currentFlow >= 30) {
-
         targets.forEach((target) => {
-
             const rate = currentLevel === 1 ? 22 : 13;
 
             target.progress += rate * deltaTime;
@@ -488,13 +475,12 @@ function updateGame(deltaTime) {
     );
 
     if (allTargetsComplete) {
-
         if (currentLevel === 1) {
-
             gameRunning = false;
 
             message = "LEVEL 1 COMPLETE";
             messageTimer = 3;
+
             playLevelCompleteSound();
 
             gameStatus.textContent = "LEVEL 1 COMPLETE";
@@ -504,7 +490,6 @@ function updateGame(deltaTime) {
             clearTimeout(levelTransitionTimer);
 
             levelTransitionTimer = setTimeout(() => {
-
                 if (gameEnded) return;
 
                 cancelAnimationFrame(animationFrame);
@@ -519,7 +504,6 @@ function updateGame(deltaTime) {
             }, 1800);
 
         } else {
-
             endGame(true, "ALL OUTPUTS RESTORED");
         }
     }
@@ -530,9 +514,7 @@ function updateGame(deltaTime) {
 ========================================= */
 
 function updateParticles(deltaTime) {
-
     if (commutatorActive && Math.random() < 0.7) {
-
         particles.push({
             x: commutator.x + (Math.random() - 0.5) * 18,
             y: commutator.y + (Math.random() - 0.5) * 18,
@@ -543,7 +525,6 @@ function updateParticles(deltaTime) {
     }
 
     particles.forEach(particle => {
-
         particle.x += particle.vx * deltaTime;
         particle.y += particle.vy * deltaTime;
 
@@ -560,7 +541,6 @@ function updateParticles(deltaTime) {
 ========================================= */
 
 function gameLoop(timestamp) {
-
     if (!gameRunning) {
         drawGame();
         return;
@@ -583,10 +563,10 @@ function gameLoop(timestamp) {
 
 /* =========================================
    BACKGROUND
+   COMMIT 4 - ENHANCED CANVAS PRESENTATION
 ========================================= */
 
 function drawBackground() {
-
     const gradient = ctx.createLinearGradient(
         0, 0, 0, HEIGHT
     );
@@ -597,11 +577,11 @@ function drawBackground() {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
+    // Laboratory wall grid
     ctx.strokeStyle = "rgba(90, 160, 200, 0.13)";
     ctx.lineWidth = 1;
 
     for (let x = 30; x < WIDTH; x += 90) {
-
         ctx.beginPath();
         ctx.moveTo(x, 70);
         ctx.lineTo(x, HEIGHT - 20);
@@ -609,21 +589,19 @@ function drawBackground() {
     }
 
     for (let y = 100; y < HEIGHT; y += 80) {
-
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(WIDTH, y);
         ctx.stroke();
     }
 
-    // Floor
+    // Laboratory floor
     ctx.fillStyle = "#0a1724";
     ctx.fillRect(0, 475, WIDTH, 75);
 
     ctx.strokeStyle = "rgba(80, 160, 210, 0.25)";
 
     for (let x = 0; x < WIDTH; x += 55) {
-
         ctx.beginPath();
         ctx.moveTo(x, 475);
         ctx.lineTo(x - 35, HEIGHT);
@@ -632,7 +610,6 @@ function drawBackground() {
 
     // Laboratory ceiling lights
     for (let x = 90; x < WIDTH; x += 180) {
-
         ctx.fillStyle = "#4b9abb";
         ctx.fillRect(x, 73, 55, 4);
 
@@ -655,6 +632,35 @@ function drawBackground() {
     ctx.lineTo(850, 45);
     ctx.lineTo(850, 90);
     ctx.stroke();
+
+    // NEW: Animated laboratory status indicators
+    const lightPulse = 0.5 + Math.sin(electricityPulse * 0.5) * 0.5;
+
+    for (let x = 110; x < WIDTH; x += 180) {
+        ctx.save();
+
+        ctx.shadowColor = "#45dfff";
+        ctx.shadowBlur = 8 + lightPulse * 8;
+
+        ctx.fillStyle = `rgba(69, 223, 255, ${0.35 + lightPulse * 0.55})`;
+
+        ctx.beginPath();
+        ctx.arc(x, 65, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    // NEW: Soft floor highlight
+    const floorGlow = ctx.createLinearGradient(
+        0, 475, 0, HEIGHT
+    );
+
+    floorGlow.addColorStop(0, "rgba(49, 217, 255, 0.12)");
+    floorGlow.addColorStop(1, "rgba(49, 217, 255, 0)");
+
+    ctx.fillStyle = floorGlow;
+    ctx.fillRect(0, 475, WIDTH, HEIGHT - 475);
 }
 
 /* =========================================
@@ -662,7 +668,6 @@ function drawBackground() {
 ========================================= */
 
 function drawPlayer() {
-
     const x = player.x;
     const y = player.y;
 
@@ -803,7 +808,6 @@ function drawPlayer() {
 ========================================= */
 
 function drawRotor() {
-
     ctx.save();
 
     ctx.translate(rotor.x, rotor.y);
@@ -818,7 +822,6 @@ function drawRotor() {
     ctx.rotate(rotorAngle);
 
     for (let i = 0; i < 4; i++) {
-
         ctx.rotate(Math.PI / 2);
 
         const gradient = ctx.createLinearGradient(
@@ -852,7 +855,6 @@ function drawRotor() {
 ========================================= */
 
 function drawCommutator() {
-
     ctx.save();
 
     const glow = commutatorActive ? 22 : 5;
@@ -943,11 +945,9 @@ function drawCommutator() {
 ========================================= */
 
 function drawElectricity() {
-
     ctx.save();
 
     if (commutatorActive) {
-
         ctx.strokeStyle = "#45dfff";
         ctx.lineWidth = 4;
         ctx.shadowColor = "#45dfff";
@@ -964,7 +964,6 @@ function drawElectricity() {
         ctx.stroke();
 
         if (currentLevel === 1) {
-
             // LEVEL 1: SINGLE OUTPUT LINE
             ctx.beginPath();
 
@@ -978,7 +977,6 @@ function drawElectricity() {
             ctx.stroke();
 
         } else {
-
             // LEVEL 2: MAIN POWER LINE
             const junctionX = 650;
             const junctionY = 270;
@@ -1085,7 +1083,6 @@ function drawElectricity() {
 
     // Electricity particles
     particles.forEach(particle => {
-
         ctx.globalAlpha = Math.max(0, particle.life);
 
         ctx.fillStyle = "#65eaff";
@@ -1115,9 +1112,7 @@ function drawElectricity() {
 ========================================= */
 
 function drawAnodes() {
-
     anodes.forEach((anode, index) => {
-
         const hot = anodeTemperature > 70;
 
         ctx.save();
@@ -1181,9 +1176,7 @@ function drawAnodes() {
 ========================================= */
 
 function drawTargets() {
-
     targets.forEach((target, index) => {
-
         ctx.save();
 
         ctx.fillStyle = "#172c3e";
@@ -1240,7 +1233,6 @@ function drawTargets() {
 ========================================= */
 
 function drawHUD() {
-
     ctx.save();
 
     ctx.fillStyle = "rgba(5, 13, 22, 0.92)";
@@ -1303,7 +1295,6 @@ function drawHUD() {
     ctx.fillText("OUTPUT PROGRESS", 28, 112);
 
     targets.forEach((target, index) => {
-
         const barY = 122 + index * 20;
 
         ctx.fillStyle = "#243b4e";
@@ -1330,7 +1321,6 @@ function drawHUD() {
 
     // Message
     if (messageTimer > 0) {
-
         ctx.textAlign = "center";
         ctx.font = "bold 17px Arial";
         ctx.fillStyle = "#ffe08a";
@@ -1350,7 +1340,6 @@ function drawHUD() {
 ========================================= */
 
 function drawGame() {
-
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
     drawBackground();
@@ -1372,7 +1361,6 @@ function drawGame() {
 ========================================= */
 
 function endGame(won, reason) {
-
     clearTimeout(levelTransitionTimer);
 
     gameRunning = false;
@@ -1395,7 +1383,6 @@ function endGame(won, reason) {
 ========================================= */
 
 function restartCurrentLevel() {
-
     clearTimeout(levelTransitionTimer);
     cancelAnimationFrame(animationFrame);
 
@@ -1414,7 +1401,6 @@ function restartCurrentLevel() {
 ========================================= */
 
 function drawEndScreen() {
-
     ctx.save();
 
     ctx.fillStyle = "rgba(2, 8, 15, 0.88)";
