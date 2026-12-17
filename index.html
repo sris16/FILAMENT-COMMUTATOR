@@ -4,7 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FILAMENT COMMUTATOR</title>
+
+    <title>FILAMENT COMMUTATOR | Laboratory Mission</title>
+
+    <meta name="description" content="Restore the vacuum tube laboratory by controlling the tungsten-glow commutator in this 2D adventure game.">
+
+    <meta name="theme-color" content="#080d18">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,6 +22,7 @@
                 <h1>FILAMENT COMMUTATOR</h1>
                 <p>VACUUM TUBE LABORATORY SYSTEM</p>
             </div>
+
             <div class="status-indicator">
                 <span class="status-dot"></span>
                 SYSTEM ONLINE
@@ -24,31 +31,48 @@
 
         <section class="menu-screen">
             <div class="menu-content">
+
                 <p class="menu-label">CLASSIFIED LABORATORY MISSION</p>
-                <h2>RESTORE THE<br><span>POWER SYSTEM</span></h2>
+
+                <h2>
+                    RESTORE THE<br>
+                    <span>POWER SYSTEM</span>
+                </h2>
+
                 <p class="menu-description">
                     Control the tungsten-glow commutator, maintain
                     electrical current and restore the laboratory.
                 </p>
 
                 <button id="startButton">START MISSION</button>
+
                 <button id="instructionsButton" class="secondary-button">
                     HOW TO PLAY
                 </button>
 
                 <div id="instructionsPanel" class="instructions-panel">
+
                     <h3>MISSION CONTROLS</h3>
+
                     <p><b>WASD / Arrow Keys:</b> Move the robot</p>
+
                     <p><b>E / SPACE:</b> Activate the commutator nearby</p>
+
                     <p><b>Mouse Click:</b> Toggle the commutator</p>
+
                     <p><b>R:</b> Restart after the mission ends</p>
-                    <p>Maintain current, complete the output targets and
-                       avoid overheating the anodes.</p>
+
+                    <p>
+                        Maintain current, complete the output targets and
+                        avoid overheating the anodes.
+                    </p>
+
                 </div>
             </div>
         </section>
 
         <section id="gameScreen" class="game-screen">
+
             <div class="game-toolbar">
                 <span>MISSION CONTROL</span>
                 <span id="levelLabel">LEVEL 1</span>
@@ -59,9 +83,12 @@
 
             <div class="control-hint">
                 MOVE: WASD / ARROWS
+
                 <span>ACTIVATE: E / SPACE / CLICK</span>
+
                 <span>RESTART: R</span>
             </div>
+
         </section>
 
         <footer class="game-footer">
@@ -72,5 +99,6 @@
     </main>
 
     <script src="game.js"></script>
+
 </body>
 </html>
